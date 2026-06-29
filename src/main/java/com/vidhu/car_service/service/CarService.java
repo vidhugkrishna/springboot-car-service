@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,7 +39,7 @@ public class CarService {
         }
     }
 
-    public ResponseEntity<CarStockResponse> carPurchase(int userId, String make, String model) {
+    public ResponseEntity<CarStockResponse> carStockCheck(int userId, String make, String model) {
         Optional<Car> car = carRepo.findByMakeAndModel(make,model);
         CarStockResponse carResponse = new CarStockResponse();
         if(car.isEmpty()){
@@ -52,5 +53,20 @@ public class CarService {
             carResponse.setMessage("Stock available for "+ make+" "+model);
             return new ResponseEntity(carResponse,HttpStatus.OK);
         }
+    }
+
+    public ResponseEntity<?> carPurchase(int userId, String chaseNumber) {
+        if (carRepo.existsById(chaseNumber)) {
+            Car car = carRepo.findById(chaseNumber).get();
+            if (car.getDateOfPurchase() != null) {
+                return new ResponseEntity<>("This specific car is sold out", HttpStatus.NO_CONTENT);
+            }
+            car.setDateOfPurchase(LocalDate.now());
+            car.setUserId(userId);
+            Car savedCar = carRepo.save(car);
+            return new ResponseEntity<>(savedCar, HttpStatus.OK);
+
+        }
+        return new ResponseEntity<>("This specific car is not for sale", HttpStatus.NO_CONTENT);
     }
 }

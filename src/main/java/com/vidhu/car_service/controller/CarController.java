@@ -17,20 +17,25 @@ public class CarController {
     @Autowired
     CarService carService;
 
-    @GetMapping("getAllCars")
+    @GetMapping("all")
     public ResponseEntity<List<Car>> getAllCars(){
         return carService.getAllCars();
     }
 
-    @PostMapping("carMade")
+    @PostMapping("add")
     public ResponseEntity<String> carMade(@RequestBody CarModel carModel){
         System.out.println(carModel);
         return carService.carManufactured(carModel);
     }
 
-    @GetMapping("carPurchase/{make}/{model}")
-    public ResponseEntity<CarStockResponse> carPurchase(@RequestParam int userId, @PathVariable String make, @PathVariable String model){
-        return carService.carPurchase(userId, make, model);
+    @GetMapping("stockCheck/{make}/{model}")
+    public ResponseEntity<CarStockResponse> stockCheck(@RequestParam int userId, @PathVariable String make, @PathVariable String model){
+        return carService.carStockCheck(userId, make, model);
+    }
+
+    @PutMapping("purchase")
+    public ResponseEntity<?> carPurchase(@RequestParam int userId, @RequestParam String chaseNumber){
+        return carService.carPurchase(userId,chaseNumber);
     }
 
 
