@@ -24,9 +24,15 @@ public class CarController {
 
     @PostMapping("add")
     public ResponseEntity<String> carMade(@RequestBody CarModel carModel){
-        System.out.println(carModel);
         return carService.carManufactured(carModel);
     }
+
+    @GetMapping("{userId}")
+    public ResponseEntity<List<Car>> getCars(@PathVariable int userId){
+        return carService.getUsersAllCar(userId);
+    }
+
+
 
     @GetMapping("stockCheck/{make}/{model}")
     public ResponseEntity<CarStockResponse> stockCheck(@RequestParam int userId, @PathVariable String make, @PathVariable String model){

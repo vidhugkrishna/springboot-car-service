@@ -69,4 +69,9 @@ public class CarService {
         }
         return new ResponseEntity<>("This specific car is not for sale", HttpStatus.NO_CONTENT);
     }
+
+    public ResponseEntity<List<Car>> getUsersAllCar(int userId) {
+        List<Car> cars = carRepo.findByuserId(userId);
+        return new ResponseEntity<>(cars,HttpStatus.OK);
+    }
 }
