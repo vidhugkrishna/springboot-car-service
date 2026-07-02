@@ -40,7 +40,7 @@ public class CarService {
     }
 
     public ResponseEntity<CarStockResponse> carStockCheck(int userId, String make, String model) {
-        Optional<Car> car = carRepo.findByMakeAndModel(make,model);
+        Optional<Car> car = carRepo.findFirstByMakeAndModel(make,model);
         CarStockResponse carResponse = new CarStockResponse();
         if(car.isEmpty()){
             carResponse.setStockAvailable(false);

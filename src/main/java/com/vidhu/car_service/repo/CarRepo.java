@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface CarRepo extends JpaRepository<Car,String> {
 
-    Optional<Car> findByMakeAndModel(String make, String model);
+    Optional<Car> findFirstByMakeAndModel(String make, String model);
 
     List<Car> findByuserId(int userId);
 }
